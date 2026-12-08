@@ -23,9 +23,9 @@ description: Use when writing or polishing academic papers. Use when the user me
 | Level | Role | Reference |
 |-------|------|-----------|
 | **L0** | **Judge** — pressure-test thesis, determine venue | [l0-core-idea.md](l0-core-idea.md) |
-| **L1** | **Architect** — design custom Section flow chains | [l1-chapter-structure.md](l1-chapter-structure.md) |
-| **L2** | **Builder** — draft/revise Sections | [l2-parallel-writing.md](l2-parallel-writing.md) |
-| **L3** | **Auditor** — cross-validate L0↔L1↔L2 | [l3-consistency-check.md](l3-consistency-check.md) |
+| **L1** | **Architect** — design reader-question Section flow chains | [l1-chapter-structure.md](l1-chapter-structure.md) |
+| **L2** | **Builder** — draft/revise Sections from known to new | [l2-parallel-writing.md](l2-parallel-writing.md) |
+| **L3** | **Auditor** — cross-validate HLS and reader journey | [l3-consistency-check.md](l3-consistency-check.md) |
 
 **Venue-driven discovery:** Target venue determined at L0. All resources (skeleton, blueprint, writing guide) auto-discovered by exploring `templates/` — never hardcoded.
 
@@ -72,6 +72,7 @@ Do NOT batch all 6 points into a single message. Ask one → judge → user conf
 
 <HARD-GATE-L1>
 Do NOT proceed to L2 until: each Section proposed ONE AT A TIME, name confirmed, A→B→C flow chain defined and confirmed, figures placed, L1 document accumulated incrementally and user approved.
+Every arrow in the flow chain MUST include a reader bridge: what is known, what question follows, and how the next step answers it.
 Do NOT present all Sections at once. Propose Section N → discuss → confirm name → define chain → confirm chain → next Section.
 </HARD-GATE-L1>
 
@@ -81,7 +82,7 @@ Do NOT write Sections sequentially. Dispatch all Section agents at once.
 </HARD-GATE-L2>
 
 <HARD-GATE-L3>
-Paper NOT complete until: all 7 consistency checks pass (6 structural + 1 fine-grained line-by-line prose polish), report shows zero issues.
+Paper NOT complete until: all 7 consistency checks pass (6 structural + 1 reader-first line-by-line prose audit), report shows zero issues.
 </HARD-GATE-L3>
 
 ## Process Flow

@@ -45,7 +45,7 @@ digraph l2_flow {
 
 1. Copy skeleton to `paper/` (explore `templates/` → match venue)
 2. From L1: extract each Section's name, A→B→C chain, figure/table placeholders (column: single/double), page budget
-3. Note absolute paths to `writing-guide.md`, `general-writing-guide.md`, `BLUEPRINT.md` — subagents will read them directly
+3. Note absolute paths to `reader-first-writing.md`, `writing-guide.md`, `general-writing-guide.md`, `BLUEPRINT.md` — subagents will read them directly
 
 ## Step 2: Build Subagent Prompts
 
@@ -69,11 +69,15 @@ A. <step> → B. <step> → C. <step> → ...
 - Fig Y: <purpose> | col=double | at step <letter> | placeholder=example-image-b
 
 **Reference files — READ these before writing:**
+- Reader-first guide: <absolute-path-to>/reader-first-writing.md
 - Writing guide: <absolute-path-to>/writing-guide.md
 - Style + figure/table templates: <absolute-path-to>/general-writing-guide.md
 - Blueprint: <absolute-path-to>/BLUEPRINT.md
 
 **Prose rules (detailed in writing-guide.md):**
+- Follow the reader's question order, not the implementation order. Motivate each concept before naming its mechanism.
+- Move known → new: begin from established context, introduce one major concept, and end with the question answered next.
+- Keep novelty, mechanism, benefit, and measured outcome distinct.
 - Paragraph = one idea = one chain step. Topic → support → conclude. 3-5 sentences, hard cap 6.
 - Sentence: 10-25 words, hard cap 30. Open with the point, not context.
 - Cut filler verbs (emerged/facilitated/leveraged/utilized). Avoid `---` for causal links — use clear sentence boundaries. Avoid `$\rightarrow$` in prose.
@@ -82,6 +86,9 @@ A. <step> → B. <step> → C. <step> → ...
 - `[TODO: actual number]` as plain text, never inside `$$`.
 
 **Structural patterns (principles — vary your prose, don't repeat the same frame mechanically):**
+- Prior work: first state what it achieves, then identify the exact boundary that leaves the gap.
+- Definitions: introduce at first need; do not front-load terms before the reader has a reason to care.
+- Challenges: include question → concrete failure mode → required property. Do not classify calls or state by operation names alone.
 - Challenges: state the mechanism and its consequence. Tight — one sentence if self-evident. No filler words.
 - Core techniques: make the challenge connection clear, so the reader sees which problem each design solves.
 - Bonus techniques: signal as additional ("We also introduce...", "Additionally..."). Don't invent a challenge link.
@@ -101,7 +108,7 @@ Return: 3-5 bullet summary + open questions.
 ```
 
 <HARD-GATE-PROMPT>
-Each prompt MUST include: L0 context + full L1 chain + L1 figure specs (col single/double, placeholder) + absolute paths to writing-guide.md, general-writing-guide.md, BLUEPRINT.md + exact output path.
+Each prompt MUST include: L0 context + full L1 chain with reader bridges + L1 figure specs (col single/double, placeholder) + absolute paths to reader-first-writing.md, writing-guide.md, general-writing-guide.md, BLUEPRINT.md + exact output path.
 One prompt = one Section. Never combine.
 </HARD-GATE-PROMPT>
 
@@ -113,7 +120,7 @@ When all agents return, proceed to Step 4.
 
 ## Step 4: Review
 
-When all return, for each Section check: chain fidelity → writing guide compliance → figure placement → boundary (no cross-Section bleed) → page budget.
+When all return, for each Section check: reader-question continuity → chain fidelity → writing guide compliance → figure placement → boundary (no cross-Section bleed) → page budget.
 
 Cross-Section: consistent notation, no duplicates, valid `\ref{}`, same terminology.
 
