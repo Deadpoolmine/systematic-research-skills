@@ -19,9 +19,9 @@ All 7 checks must pass. Checks 1-6 validate **structure**; Check 7 validates **p
 | 5 | **Section Contract** | Each Section fulfills its L1 A→B→C chain | All chain items addressed |
 | 6 | **Contribution Alignment** | Contributions = L0 design points + key results | No extras, no omissions |
 
-### Prose Quality Check (7) — Fine-Grained Line-by-Line Polish
+### Prose Quality Check (7) — Reader-First Line-by-Line Polish
 
-**Read the ENTIRE paper linearly, sentence by sentence. Do NOT skip or skim.**
+**Read [reader-first-writing.md](reader-first-writing.md), then read the ENTIRE paper linearly, sentence by sentence. Do NOT skip or skim.**
 
 <HARD-GATE-L3-PROSE>
 Check 7 MUST be performed by reading the full paper from abstract to conclusion, in order.
@@ -41,8 +41,11 @@ After sub-checks 7a-7i pass, perform a SECOND dedicated pass for length only: sp
 | **7h. Symbol hygiene** | No `---` as causal connector (replace with period + new sentence). No `$\rightarrow$` in prose (use "from A to B, then C"). No internal notation leaking into text (e.g., "(DP1 → C1)" labels). | Rewrite in-place |
 | **7i. List formatting** | Inline enumerations use `First, ... Second, ... Third, ...` with `\textit{italic lowercase}` names. Standalone lists use `\begin{itemize}`, never `\begin{enumerate}`. Contribution bullets are single line — no subordinate clauses. | Reformat in-place |
 | **7j. Causal clarity** | Core techniques clearly linked to their challenges; bonus techniques not forced into challenge-response framing. Problem and key-idea bullets are separate items. | Rewrite in-place |
+| **7k. Reader question continuity** | Each paragraph starts from established context and answers the question raised by the previous paragraph. No concept, definition, or component appears before the reader knows why it matters. | Reorder at the earliest broken transition; update L1 if needed |
+| **7l. Claim ladder** | Novelty, mechanism, benefit, and measured outcome remain distinct and appear in that order. Prior work's achievement precedes its residual limitation. | Rewrite framing; demote outcomes presented as novelty |
+| **7m. Cross-section echo** | Abstract, Introduction, Background, Motivation, Design, and Evaluation tell the same story at increasing resolution. Challenges, components, and evaluation questions preserve order and meaning. | Fix the earliest HLS level where framing diverges |
 
-**Execution:** Read linearly. Fix each issue immediately before moving to next sentence. After full pass, do a dedicated second pass checking ONLY 7a + 7b — split long sentences and paragraphs ruthlessly. Then a third pass for 7h + 7i (symbol hygiene + list formatting). Then re-read once more to verify fixes didn't break flow.
+**Execution:** First perform a reader simulation pass for 7k-7m without editing sentences: after each paragraph, record what the reader knows and asks next. Fix structural breaks at L1 before polishing wording. Then read linearly and fix each sentence-level issue. After the full pass, do a dedicated pass checking ONLY 7a + 7b, then a pass for 7h + 7i. Re-read once more to verify fixes did not break the reader journey.
 
 ## Draft Mode (Check #4)
 
@@ -88,6 +91,9 @@ After all issues resolved and report shows zero issues → user approves → com
 - 7h: 3 em-dash causal links rewritten, 2 arrow chains removed
 - 7i: 2 contribution bullets trimmed to single line
 - 7j: 1 bonus technique mislabeled as core, 1 merged problem+idea bullet split
+- 7k: 3 concepts moved after their motivation; 2 paragraph bridges restored
+- 7l: 1 performance outcome demoted from novelty to measured benefit
+- 7m: challenge/design/evaluation order aligned across 4 Sections
 ```
 
 ## Transition
